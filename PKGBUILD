@@ -1,5 +1,6 @@
 # Maintainer: 4G3NT <zoolduel@gmail.com>
 # Contributor: odolol <https://github.com/odolol>
+# shellcheck disable=SC2034,SC2154,SC2164
 
 pkgname=flameshot-git
 _pkgname=flameshot
@@ -52,7 +53,7 @@ build() {
 		-DDISABLE_UPDATE_CHECKER=ON   \
 		-DUSE_KDSINGLEAPPLICATION=OFF \
 		-Wno-dev
-	cmake --build build -j
+	cmake --build build -j # -j is here is used to build with all cpu threads
 }
 
 package() {
