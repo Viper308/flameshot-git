@@ -23,11 +23,13 @@ source=(
 	"git+https://github.com/flameshot-org/flameshot.git"
 	0001-smart-erase.patch
 	0002-scrolling-capture.patch
+	0003-Fix-scrolling-capture.patch
 )
-sha512sums=(
+sha256sums=(
 	'SKIP'
-	'e67431fc1e6ee2d80ce7bc713e3e70144ddc44b6003a67506517480b5c202107e85882868653810b7eefd72bbb9457dcbfc58240eea0a9698dbad8bfa798e68b'
-	'8009745d39760aacef442038ef9dcd548468838e70d43b4916e1bde94897cf1ef34a67386c89137a66936d888d592b4e66cbaa35c263d6e6e45f9918c333f991'
+	'eb30efc65a07d868530e87c4a79300620670ba09fe4d7f25e1ae99e283bb5c96'
+	'3c366c0c626bc8cf73cef5526f0fcb463ad1c6496a71fab7d0497269ebcbeba8'
+	'cf58603ae178ed9f75adeca9f03e5344a7e9f91ee5c093b9e3e27ecd9fcfffc8'
 )
 
 prepare() {
@@ -35,6 +37,7 @@ prepare() {
 
 	patch -p1 -i ../0001-smart-erase.patch
 	patch -p1 -i ../0002-scrolling-capture.patch
+	patch -p1 -i ../0003-Fix-scrolling-capture.patch
 }
 
 pkgver() {
@@ -52,6 +55,7 @@ build() {
 		-DUSE_WAYLAND_CLIPBOARD=ON    \
 		-DDISABLE_UPDATE_CHECKER=ON   \
 		-DUSE_KDSINGLEAPPLICATION=OFF \
+		-DENABLE_SCROLL_CAPTURE=ON    \
 		-Wno-dev
 	cmake --build build -j # -j is here is used to build with all cpu threads
 }

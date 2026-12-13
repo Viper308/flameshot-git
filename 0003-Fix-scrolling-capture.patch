@@ -1,0 +1,42 @@
+From 1cbe10482756d67c7379116afb1c3e05db0d3a6a Mon Sep 17 00:00:00 2001
+From: 4G3NT <zoolduel@gmail.com>
+Date: Sun, 13 Dec 2026 08:35:00 -0800
+Subject: [PATCH] Fix scrolling capture
+
+---
+ src/scrollcapture/scrollsession.cpp | 5 ++---
+ src/widgets/trayicon.cpp            | 2 +-
+ 2 files changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/src/scrollcapture/scrollsession.cpp b/src/scrollcapture/scrollsession.cpp
+index fc3281b0..d948bf78 100644
+--- a/src/scrollcapture/scrollsession.cpp
++++ b/src/scrollcapture/scrollsession.cpp
+@@ -337,9 +337,8 @@ int runScrollingCapture(const QString& command)
+           << reply.arguments().value(0).toString() << Qt::endl;
+         return 0;
+     }
+-    if (qApp->platformName() != "wayland" ||
+-        qEnvironmentVariableIsEmpty("SWAYSOCK")) {
+-        qWarning("Scrolling capture requires native Wayland on Sway");
++    if (qApp->platformName() != "wayland") {
++        qWarning("Scrolling capture requires native Wayland");
+         return 1;
+     }
+     qApp->setQuitOnLastWindowClosed(false);
+diff --git a/src/widgets/trayicon.cpp b/src/widgets/trayicon.cpp
+index 8c98dfc4..b9373879 100644
+--- a/src/widgets/trayicon.cpp
++++ b/src/widgets/trayicon.cpp
+@@ -196,7 +196,7 @@ void TrayIcon::initMenu()
+ 
+     m_menu->addAction(m_captureAction);
+ #ifdef ENABLE_SCROLL_CAPTURE
+-    if (qApp->platformName() == "wayland" && !qEnvironmentVariableIsEmpty("SWAYSOCK")) {
++    if (qApp->platformName() == "wayland") {
+         connect(m_menu, &QMenu::aboutToShow, this, &pauseScrollingCaptureForMenu);
+         m_menu->addAction(tr("Scrolling Capture…"), this, [] {
+             QProcess::startDetached(QCoreApplication::applicationFilePath(), { "scroll" });
+-- 
+2.56.1
+
