@@ -4,7 +4,7 @@
 
 pkgname=flameshot-git
 _pkgname=flameshot
-pkgver=r2406.00167c5b
+pkgver=r2406.36a6cd27
 pkgrel=1
 pkgdesc="Powerful yet simple to use screenshot software"
 arch=('i686' 'x86_64' 'aarch64' 'armv7h')
@@ -25,11 +25,11 @@ source=(
 	0002-scrolling-capture.patch
 	0003-Fix-scrolling-capture.patch
 )
-sha256sums=(
+sha512sums=(
 	'SKIP'
-	'eb30efc65a07d868530e87c4a79300620670ba09fe4d7f25e1ae99e283bb5c96'
-	'3c366c0c626bc8cf73cef5526f0fcb463ad1c6496a71fab7d0497269ebcbeba8'
-	'cf58603ae178ed9f75adeca9f03e5344a7e9f91ee5c093b9e3e27ecd9fcfffc8'
+	'984d6bb3f2a48d9cf017e76037cd8039da1e0ac8cc3e58d39a2eb80861c4a66148802697cf1514dbdd1770554bd56b081565fdfe5b64b44e546d1cc3545a8980'
+	'8009745d39760aacef442038ef9dcd548468838e70d43b4916e1bde94897cf1ef34a67386c89137a66936d888d592b4e66cbaa35c263d6e6e45f9918c333f991'
+	'9775b15074d71bc65e2e8be00fba8152728f99a891d65ee4ce9df89cad0738277032bef47fd47ca7b0b3eea0c3daeb21be23474bb1c78c8382aa05fd3e37ce8f'
 )
 
 prepare() {
@@ -49,7 +49,7 @@ pkgver() {
 build() {
 	cd "${srcdir}/${_pkgname}"
 
-	cmake -B build -S .                   \
+	cmake -B build -S .               \
 		-DCMAKE_BUILD_TYPE=None       \
 		-DCMAKE_INSTALL_PREFIX=/usr   \
 		-DUSE_WAYLAND_CLIPBOARD=ON    \
@@ -67,7 +67,7 @@ package() {
 
 	# Remove vendored static builds of shared libraries (used for single application, which we disable)
 	# See https://github.com/flameshot-org/flameshot/blob/v13.0.0/packaging/rpm/fedora/flameshot.spec#L64-L70
-	rm -rf "${pkgdir}/usr/include/QtColorWidgets/"             \
+	rm -rf "${pkgdir}/usr/include/QtColorWidgets/"         \
 		"${pkgdir}/usr/include/kdsingleapplication-qt6/"   \
 		"${pkgdir}/usr/lib/cmake/KDSingleApplication-qt6/" \
 		"${pkgdir}/usr/lib/cmake/QtColorWidgets/"          \
