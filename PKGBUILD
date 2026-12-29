@@ -22,22 +22,16 @@ conflicts=(flameshot)
 source=(
 	"git+https://github.com/flameshot-org/flameshot.git"
 	0001-smart-erase.patch
-	0002-scrolling-capture.patch
-	0003-Fix-scrolling-capture.patch
 )
 sha512sums=(
 	'SKIP'
 	'984d6bb3f2a48d9cf017e76037cd8039da1e0ac8cc3e58d39a2eb80861c4a66148802697cf1514dbdd1770554bd56b081565fdfe5b64b44e546d1cc3545a8980'
-	'8009745d39760aacef442038ef9dcd548468838e70d43b4916e1bde94897cf1ef34a67386c89137a66936d888d592b4e66cbaa35c263d6e6e45f9918c333f991'
-	'9775b15074d71bc65e2e8be00fba8152728f99a891d65ee4ce9df89cad0738277032bef47fd47ca7b0b3eea0c3daeb21be23474bb1c78c8382aa05fd3e37ce8f'
 )
 
 prepare() {
 	cd "${srcdir}/${_pkgname}"
 
 	patch -p1 -i ../0001-smart-erase.patch
-	patch -p1 -i ../0002-scrolling-capture.patch
-	patch -p1 -i ../0003-Fix-scrolling-capture.patch
 }
 
 pkgver() {
