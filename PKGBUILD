@@ -4,7 +4,7 @@
 
 pkgname=flameshot-git
 _pkgname=flameshot
-pkgver=r2026.26f9fc30
+pkgver=r2436.26f9fc30
 pkgrel=1
 pkgdesc="Powerful yet simple to use screenshot software"
 arch=('i686' 'x86_64' 'aarch64' 'armv7h')
