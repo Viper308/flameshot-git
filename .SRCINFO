@@ -1,7 +1,7 @@
 pkgbase = flameshot-git
 	pkgdesc = Powerful yet simple to use screenshot software
 	pkgver = r2436.26f9fc30
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/flameshot-org/flameshot
 	arch = i686
 	arch = x86_64

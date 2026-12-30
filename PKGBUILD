@@ -30,16 +30,16 @@ sha512sums=(
 	'984d6bb3f2a48d9cf017e76037cd8039da1e0ac8cc3e58d39a2eb80861c4a66148802697cf1514dbdd1770554bd56b081565fdfe5b64b44e546d1cc3545a8980'
 )
 
-prepare() {
-	cd "${srcdir}/${_pkgname}"
-
-	patch -p1 -i ../0001-smart-erase.patch
-}
-
 pkgver() {
 	cd "${srcdir}/${_pkgname}"
 
 	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+	cd "${srcdir}/${_pkgname}"
+
+	patch -p1 -i ../0001-smart-erase.patch
 }
 
 build() {
