@@ -5,7 +5,7 @@
 pkgname=flameshot-git
 _pkgname=flameshot
 pkgver=r2436.26f9fc30
-pkgrel=1
+pkgrel=2
 pkgdesc="Powerful yet simple to use screenshot software"
 arch=('i686' 'x86_64' 'aarch64' 'armv7h')
 url="https://github.com/flameshot-org/flameshot"
@@ -14,6 +14,7 @@ depends=('qt6-svg' 'hicolor-icon-theme' 'kguiaddons')
 makedepends=('qt6-tools' 'cmake' 'git')
 optdepends=(
 	'gnome-shell-extension-appindicator: for system tray icon if you are using Gnome'
+	'grim: for wlroots wayland support'
 	'xdg-desktop-portal: for wayland support, you will need the implementation for your wayland desktop environment'
 	'qt6-imageformats: for additional export image formats (e.g. tiff, webp, and more)'
 )
