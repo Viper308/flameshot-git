@@ -50,7 +50,6 @@ build() {
 		-DUSE_WAYLAND_CLIPBOARD=ON    \
 		-DDISABLE_UPDATE_CHECKER=ON   \
 		-DUSE_KDSINGLEAPPLICATION=OFF \
-		-DENABLE_SCROLL_CAPTURE=ON    \
 		-Wno-dev
 	cmake --build build -j # -j is here is used to build with all cpu threads
 }
