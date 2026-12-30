@@ -5,12 +5,12 @@
 pkgname=flameshot-git
 _pkgname=flameshot
 pkgver=r2436.26f9fc30
-pkgrel=2
+pkgrel=3
 pkgdesc="Powerful yet simple to use screenshot software"
 arch=('i686' 'x86_64' 'aarch64' 'armv7h')
 url="https://github.com/flameshot-org/flameshot"
 license=('GPL-3.0-or-later')
-depends=('qt6-svg' 'hicolor-icon-theme' 'kguiaddons')
+depends=('libgcc' 'libstdc++' 'qt6-base' 'qt6-svg' 'glibc' 'hicolor-icon-theme' 'kguiaddons')
 makedepends=('qt6-tools' 'cmake' 'git')
 optdepends=(
 	'gnome-shell-extension-appindicator: for system tray icon if you are using Gnome'
@@ -68,5 +68,5 @@ package() {
 		"${pkgdir}/usr/lib/libQtColorWidgets.a"            \
 		"${pkgdir}/usr/lib/libkdsingleapplication-qt6.a"   \
 		"${pkgdir}/usr/lib/pkgconfig/QtColorWidgets.pc"
-	rmdir "${pkgdir}/usr/include/" "${pkgdir}/usr/lib/"{cmake,pkgconfig}
+	rmdir "${pkgdir}/usr/include/" "${pkgdir}/usr/lib/"{cmake,pkgconfig,}
 }
