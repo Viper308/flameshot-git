@@ -5,8 +5,8 @@
 pkgname=flameshot-git
 _pkgname=flameshot
 _commit=26f9fc3035328193629b3cd68f3dd899e3d10e0a
-pkgver=r2436.26f9fc30
-pkgrel=4
+pkgver=${_commit} # Stupid nvchecker workaround
+pkgrel=1
 pkgdesc="Powerful yet simple to use screenshot software"
 arch=('i686' 'x86_64' 'aarch64' 'armv7h')
 url="https://github.com/flameshot-org/flameshot"
@@ -22,7 +22,7 @@ optdepends=(
 provides=(flameshot)
 conflicts=(flameshot)
 source=(
-	"git+https://github.com/flameshot-org/flameshot.git#commit=${_commit}"
+	"git+https://github.com/flameshot-org/${_pkgname}.git#commit=${_commit}"
 	0001-smart-erase.patch
 )
 sha512sums=(
@@ -33,7 +33,7 @@ sha512sums=(
 pkgver() {
 	cd "${srcdir}/${_pkgname}"
 
-	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+	git describe --long --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {

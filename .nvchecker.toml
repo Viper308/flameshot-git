@@ -1,0 +1,4 @@
+[flameshot-git]
+source = "git"
+git = "https://github.com/flameshot-org/flameshot.git"
+use_commit = true
