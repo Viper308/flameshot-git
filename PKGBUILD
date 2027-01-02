@@ -23,11 +23,11 @@ provides=(flameshot)
 conflicts=(flameshot)
 source=(
 	"git+https://github.com/flameshot-org/${_pkgname}.git#commit=${_commit}"
-	0001-smart-erase.patch
+	"https://raw.githubusercontent.com/odolol/flameshot-patches/refs/heads/main/patches/0001-smart-erase.patch"
 )
 sha512sums=(
 	'943644faf326a060c7ff939de1f2e2c95b6e4d81cd09b8640d948168c650962b375672702c2b8933d2c21105c9a93d4740d7c0c7355df4dcbbe5d16faad0f96f'
-	'984d6bb3f2a48d9cf017e76037cd8039da1e0ac8cc3e58d39a2eb80861c4a66148802697cf1514dbdd1770554bd56b081565fdfe5b64b44e546d1cc3545a8980'
+	'a4dce1a94456539ff3fc1693bca2024434a8ce0fa1357cb5d32a21064da110638631d7775c3bfd872fc2e0755a44199dc13f690b6a8fb7a5c6ce8eca1c3f1729'
 )
 
 pkgver() {
